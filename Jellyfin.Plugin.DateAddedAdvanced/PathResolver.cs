@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -113,7 +114,24 @@ namespace Jellyfin.Plugin.DateAddedAdvanced
                 }
                 else
                 {
-                    xmlFilePath = Path.ChangeExtension(item.Path, "nfo");
+                    var episode = (Episode)item;
+                    var dir = Path.GetDirectoryName(item.Path);
+                    if (dir == null)
+                    {
+                        throw new ArgumentException("Episode Path did not contain a path: {Path}", item.Path);
+                    }
+
+                    int season = episode.ParentIndexNumber ?? 0;
+                    int episodeNumber = episode.IndexNumber ?? 0;
+
+                    int seasonWidth = season > 99 ? 3 : 2;
+                    int episodeWidth = episodeNumber > 999 ? 4 : (episodeNumber > 99 ? 3 : 2);
+
+                    string seasonStr = season.ToString(CultureInfo.InvariantCulture).PadLeft(seasonWidth, '0');
+                    string episodeStr = episodeNumber.ToString(CultureInfo.InvariantCulture).PadLeft(episodeWidth, '0');
+
+                    string filename = $"S{seasonStr}E{episodeStr}.nfo";
+                    xmlFilePath = Path.Combine(dir, filename);
                 }
             }
             else if (item is MusicAlbum)
