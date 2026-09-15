@@ -8,9 +8,9 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Version>3.4.0.1</Version>
-    <AssemblyVersion>3.4.0.1</AssemblyVersion>
-    <FileVersion>3.4.0.1</FileVersion>
+    <Version>4.0.0.1</Version>
+    <AssemblyVersion>4.0.0.1</AssemblyVersion>
+    <FileVersion>4.0.0.1</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
